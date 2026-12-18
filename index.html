@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Phone. A Practical Request.</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#54c8ff;--white:#f5f8ff;--muted:#aab6ca}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#050812;color:var(--white);
+overflow:hidden;min-height:100vh
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-1;
+background:
+radial-gradient(circle at 15% 20%,#12365c88,transparent 35%),
+radial-gradient(circle at 85% 80%,#32164b88,transparent 35%),
+linear-gradient(135deg,#050812,#101a2b 55%,#080b16)
+}
+header{
+position:fixed;top:0;left:0;width:100%;
+padding:22px 7%;display:flex;justify-content:space-between;
+align-items:center;z-index:10
+}
+.logo{font-weight:800;letter-spacing:3px;color:var(--blue)}
+.counter{color:var(--muted);font-size:13px}
+.progress{position:fixed;top:0;left:0;height:3px;
+background:var(--blue);width:0;z-index:20;transition:.5s}
+main{height:100vh;position:relative}
+.scene{
+position:absolute;inset:0;padding:100px 9% 90px;
+display:flex;align-items:center;justify-content:center;
+opacity:0;pointer-events:none;transform:translateY(30px);
+transition:opacity .7s,transform .7s
+}
+.scene.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+.content{max-width:1050px;width:100%}
+.eyebrow{
+color:var(--blue);font-size:12px;letter-spacing:4px;
+text-transform:uppercase;margin-bottom:22px
+}
+h1{font-size:clamp(42px,8vw,88px);line-height:1.02;
+letter-spacing:-3px;margin-bottom:25px}
+h2{font-size:clamp(32px,5vw,58px);line-height:1.1;
+margin-bottom:22px}
+p{font-size:clamp(17px,2vw,21px);line-height:1.7;
+color:var(--muted);max-width:690px}
+.accent{color:var(--blue)}
+.line{height:1px;background:#ffffff22;margin:30px 0;max-width:650px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;
+gap:35px;align-items:center}
+.phone-wrap{display:flex;justify-content:center;perspective:1000px}
+.phone{
+width:210px;height:420px;border:7px solid #9aa6b5;
+border-radius:38px;background:linear-gradient(145deg,#162d49,#050914);
+box-shadow:0 0 45px #36bfff44,inset 0 0 20px #ffffff18;
+position:relative;animation:float 4s ease-in-out infinite;
+overflow:hidden
+}
+.phone:before{
+content:"";position:absolute;top:9px;left:50%;
+transform:translateX(-50%);width:65px;height:17px;
+background:#02040a;border-radius:20px;z-index:2
+}
+.screen{
+position:absolute;inset:0;display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+background:radial-gradient(circle at 50% 40%,#28638c,#07101f 65%);
+padding:20px;text-align:center
+}
+.orb{
+width:105px;height:105px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#d7f6ff,#42aaff 35%,#164078 70%);
+box-shadow:0 0 35px #4bc6ff99;
+animation:pulse 3s infinite
+}
+.screen small{margin-top:35px;color:#d5eaff;letter-spacing:3px}
+@keyframes float{50%{transform:translateY(-17px) rotateY(-8deg)}}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 60px #4bc6ff}}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);
+gap:15px;margin-top:30px;max-width:750px}
+.card{
+padding:22px;border:1px solid #ffffff20;border-radius:17px;
+background:#ffffff08;backdrop-filter:blur(8px)
+}
+.card strong{display:block;font-size:18px;margin-bottom:9px;color:white}
+.card span{color:var(--muted);line-height:1.5;font-size:14px}
+.icon{font-size:25px;margin-bottom:13px}
+.quote{
+font-size:clamp(25px,4vw,42px);line-height:1.3;
+max-width:850px;font-weight:700
+}
+.rules{margin-top:25px;display:grid;gap:13px;max-width:700px}
+.rule{display:flex;gap:13px;align-items:flex-start;
+color:#dce7f7;font-size:17px;line-height:1.5}
+.check{color:var(--blue);font-weight:bold}
+nav{
+position:fixed;bottom:25px;left:0;width:100%;
+display:flex;justify-content:center;align-items:center;
+gap:20px;z-index:10
+}
+button{
+border:1px solid #ffffff35;background:#ffffff0d;color:white;
+padding:12px 22px;border-radius:30px;font-size:14px;
+cursor:pointer;transition:.2s
+}
+button:hover{background:#54c8ff;color:#06101d}
+button:disabled{opacity:.3;cursor:not-allowed}
+#sound{position:fixed;right:7%;bottom:27px;z-index:11}
+@media(max-width:700px){
+header{padding:18px 6%}
+.scene{padding:90px 7% 90px;align-items:center}
+.hero{grid-template-columns:1fr;text-align:center;gap:20px}
+.hero p{margin:auto}
+.phone{width:125px;height:245px;border-radius:25px}
+.orb{width:65px;height:65px}
+.screen small{margin-top:20px;font-size:9px}
+h1{font-size:48px;letter-spacing:-2px}
+h2{font-size:35px}
+.cards{grid-template-columns:1fr 1fr;gap:9px}
+.card{padding:14px}
+.card strong{font-size:15px}
+.card span{font-size:12px}
+p{font-size:16px}
+#sound{right:5%;bottom:83px}
+nav{bottom:22px}
+}
+@media(max-height:650px){
+.scene{padding-top:65px;padding-bottom:75px}
+.phone{height:260px;width:135px}
+h1{font-size:48px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header>
+<div class="logo">A PERSONAL REQUEST</div>
+<div class="counter" id="counter">01 / 06</div>
+</header>
+
+<main>
+
+<section class="scene active">
+<div class="content hero">
+<div>
+<div class="eyebrow">Something I want to explain</div>
+<h1>A phone.<br><span class="accent">A practical</span><br>request.</h1>
+<p>Dad, I want to explain why having a phone would genuinely matter to me.</p>
+<div class="line"></div>
+<p>Not just another gadget. Something useful in everyday life.</p>
+</div>
+<div class="phone-wrap">
+<div class="phone"><div class="screen">
+<div class="orb"></div>
+<small>STAY CONNECTED</small>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="scene">
+<div class="content">
+<div class="eyebrow">01 — Staying connected</div>
+<h2>When we're <span class="accent">not together.</span></h2>
+<p>When the family goes out, I sometimes need a way to reach you. Plans can change. We can get separated. I might need help or simply need to call home.</p>
+<div class="cards">
+<div class="card"><div class="icon">📞</div><strong>Call home</strong><span>Reach my parents when I need them.</span></div>
+<div class="card"><div class="icon">📍</div><strong>Stay reachable</strong><span>Communicate if plans change or we get separated.</span></div>
+<div class="card"><div class="icon">💬</div><strong>Quick messages</strong><span>Send a message instead of worrying about finding someone.</span></div>
+<div class="card"><div class="icon">🛡️</div><strong>Peace of mind</strong><span>A simple way for the family to contact me.</span></div>
+</div>
+</div>
+</section>
+
+<section class="scene">
+<div class="content">
+<div class="eyebrow">02 — Family moments</div>
+<h2>I want to feel <span class="accent">included.</span></h2>
+<p>At family functions, there are moments when I feel a little left out. Having a phone would help me stay in touch with relatives, share photos and be part of conversations.</p>
+<div class="line"></div>
+<div class="quote">It's not about being on a screen all day. It's about being able to <span class="accent">connect with people.</span></div>
+</div>
+</section>
+
+<section class="scene">
+<div class="content">
+<div class="eyebrow">03 — What I actually need</div>
+<h2>A useful phone.<br><span class="accent">Not an expensive showpiece.</span></h2>
+<p>I would like us to choose something sensible that works reliably for everyday use.</p>
+<div class="cards">
+<div class="card"><div class="icon">🔋</div><strong>Reliable battery</strong><span>Enough power for calls and daily use.</span></div>
+<div class="card"><div class="icon">📷</div><strong>Good camera</strong><span>Capture family memories and everyday moments.</span></div>
+<div class="card"><div class="icon">⚡</div><strong>Smooth performance</strong><span>A phone that works without constant frustration.</span></div>
+<div class="card"><div class="icon">💾</div><strong>Enough storage</strong><span>Room for photos, apps and important files.</span></div>
+</div>
+</div>
+</section>
+
+<section class="scene">
+<div class="content">
+<div class="eyebrow">04 — Your concern matters</div>
+<h2>"What about <span class="accent">studies?</span>"</h2>
+<p>I understand why you worry that a phone could distract me. I know buying one doesn't automatically make me study better. I have to take responsibility for how I use it.</p>
+<div class="rules">
+<div class="rule"><span class="check">✓</span><span>Study time comes first. The phone stays away while I study.</span></div>
+<div class="rule"><span class="check">✓</span><span>We can agree on a daily screen-time limit.</span></div>
+<div class="rule"><span class="check">✓</span><span>You can set parental controls and restrictions.</span></div>
+<div class="rule"><span class="check">✓</span><span>If I break the rules, I accept that my phone time can be reduced.</span></div>
+<div class="rule"><span class="check">✓</span><span>I won't hide how I'm using it.</span></div>
+</div>
+</div>
+</section>
+
+<section class="scene">
+<div class="content">
+<div class="eyebrow">05 — My request</div>
+<h2>Can we <span class="accent">consider it?</span></h2>
+<p>I know the family has responsibilities and other expenses. I'm not asking you to ignore those or spend beyond what is comfortable.</p>
+<div class="line"></div>
+<div class="quote">Let's compare a few options and decide on a sensible budget <span class="accent">together.</span></div>
+<div class="line"></div>
+<p>If now isn't the right time, I'll listen. I just wanted you to understand why this matters to me.</p>
+<p style="margin-top:25px;color:white;font-weight:bold">Thank you for hearing me out, Dad. ❤️</p>
+</div>
+</section>
+
+</main>
+
+<button id="sound" onclick="toggleSound()">🔊 Voice</button>
+<nav>
+<button id="prev" onclick="move(-1)" disabled>← Back</button>
+<button id="next" onclick="move(1)">Continue →</button>
+</nav>
+
+<script>
+let current=0;
+const scenes=[...document.querySelectorAll('.scene')];
+const progress=document.getElementById('progress');
+const counter=document.getElementById('counter');
+const next=document.getElementById('next');
+const prev=document.getElementById('prev');
+
+function show(n){
+current=Math.max(0,Math.min(scenes.length-1,n));
+scenes.forEach((s,i)=>s.classList.toggle('active',i===current));
+counter.textContent=String(current+1).padStart(2,'0')+" / "+String(scenes.length).padStart(2,'0');
+progress.style.width=((current+1)/scenes.length*100)+"%";
+prev.disabled=current===0;
+next.textContent=current===scenes.length-1?"Start again ↻":"Continue →";
+if(soundOn) speak();
+}
+function move(direction){
+if(current===scenes.length-1&&direction===1){show(0);return}
+show(current+direction);
+}
+document.addEventListener('keydown',e=>{
+if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();move(1)}
+if(e.key==="ArrowLeft"){move(-1)}
+});
+let soundOn=false;
+function speak(){
+if(!('speechSynthesis'in window))return;
+speechSynthesis.cancel();
+let text=scenes[current].innerText;
+let utterance=new SpeechSynthesisUtterance(text);
+utterance.rate=0.88;
+utterance.pitch=0.92;
+utterance.volume=1;
+speechSynthesis.speak(utterance);
+}
+function toggleSound(){
+soundOn=!soundOn;
+document.getElementById('sound').textContent=soundOn?"🔇 Mute":"🔊 Voice";
+if(soundOn)speak();
+else if('speechSynthesis'in window)speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
